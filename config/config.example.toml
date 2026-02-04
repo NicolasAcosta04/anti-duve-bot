@@ -1,0 +1,171 @@
+# Anti-Duve Bot Configuration Example
+# 
+# This file shows all available configuration options with documentation.
+# Copy this to config/local.toml and customize for your setup.
+#
+# SECURITY: Never commit files with real API keys or private keys!
+# Use environment variables for sensitive data:
+#   - SOLANA_RPC_ENDPOINT
+#   - GRPC_ENDPOINT
+#   - GRPC_TOKEN
+#   - WALLET_PRIVATE_KEY
+#   - WALLET_KEYPAIR_PATH
+#   - HELIUS_API_KEY
+#   - BIRDEYE_API_KEY
+#   - PUMPPORTAL_API_KEY
+#   - JITO_API_KEY
+
+# ============================================================================
+# RPC CONNECTION SETTINGS
+# ============================================================================
+[rpc]
+# Primary Solana RPC endpoint
+# Recommended: Use Helius (https://helius.dev) for reliability and features
+# Free tier: https://api.mainnet-beta.solana.com (rate limited)
+endpoint = "https://mainnet.helius-rpc.com/?api-key=YOUR_KEY"
+
+# WebSocket endpoint for subscriptions (optional)
+# If not set, derived from endpoint by replacing https with wss
+ws_endpoint = "wss://mainnet.helius-rpc.com/?api-key=YOUR_KEY"
+
+# Request timeout in seconds
+timeout_secs = 30
+
+# Maximum retries for failed requests
+max_retries = 3
+
+# Commitment level for transactions
+# - "processed": Fastest, but may be rolled back
+# - "confirmed": Good balance of speed and safety (recommended)
+# - "finalized": Slowest, but guaranteed
+commitment = "confirmed"
+
+# ============================================================================
+# gRPC STREAMING SETTINGS (Yellowstone)
+# ============================================================================
+[grpc]
+# Yellowstone gRPC endpoint for real-time streaming
+# Providers: QuickNode, Triton, Helius
+# Docs: https://docs.triton.one/project-yellowstone/dragons-mouth-grpc-subscriptions
+endpoint = "https://your-grpc-endpoint.quiknode.pro"
+
+# Authentication token (provider-specific)
+token = "your-auth-token"
+
+# Enable TLS (should almost always be true)
+tls = true
+
+# Delay before reconnecting after disconnect
+reconnect_delay_secs = 5
+
+# ============================================================================
+# WALLET SETTINGS
+# ============================================================================
+[wallet]
+# Option 1: Base58-encoded private key (NOT RECOMMENDED for files)
+# Use WALLET_PRIVATE_KEY environment variable instead
+# private_key = "your-base58-private-key"
+
+# Option 2: Path to Solana keypair JSON file
+# Use WALLET_KEYPAIR_PATH environment variable instead
+keypair_path = "/home/user/.config/solana/trading-wallet.json"
+
+# ============================================================================
+# TRADING SETTINGS
+# ============================================================================
+[trading]
+# Maximum SOL to spend on a single buy
+# Start small while testing!
+max_buy_sol = 0.1
+
+# Slippage tolerance in basis points
+# 100 bps = 1%, 500 bps = 5%
+# Higher = more likely to succeed, but worse price
+slippage_bps = 500
+
+# Priority fee in lamports (for faster inclusion)
+# 100,000 lamports = 0.0001 SOL
+priority_fee_lamports = 100000
+
+# Use Jito bundles for MEV protection
+# Strongly recommended to prevent front-running
+use_jito = true
+
+# Jito tip in lamports (minimum 1000)
+# Higher tip = faster/more likely inclusion
+# Dynamic tipping: https://jito-labs.gitbook.io/mev/searcher-resources/bundles
+jito_tip_lamports = 10000
+
+# Maximum concurrent open positions
+max_positions = 5
+
+# Automatically sell if a tracked wallet is detected buying
+auto_sell_on_tracked_wallet = true
+
+# ============================================================================
+# STRATEGY SETTINGS
+# ============================================================================
+[strategy]
+# Minimum token score (0-100) to trigger a buy
+# Scoring factors: ticker quality, holder distribution, metadata, socials
+min_score = 60
+
+# Maximum bundled supply percentage
+# Tokens with more than this % bundled at creation are skipped
+# Typical bundlers hold 10-25% across multiple wallets
+max_bundled_pct = 25.0
+
+# Maximum single wallet holding percentage
+# Skip tokens where one wallet holds more than this %
+max_top_holder_pct = 20.0
+
+# Take profit target as percentage gain
+# 100 = sell at 2x (100% profit)
+take_profit_pct = 100.0
+
+# Stop loss as percentage loss
+# 50 = sell if down 50%
+stop_loss_pct = 50.0
+
+# Maximum time to hold a position in seconds
+# 0 = no time limit
+# 3600 = 1 hour
+max_hold_time_secs = 0
+
+# Skip any token where tracked wallets are detected
+skip_tracked_wallets = true
+
+# ============================================================================
+# TRACKED WALLETS (DUVE WALLETS)
+# ============================================================================
+# Add wallet addresses of known bundlers/dumpers to track
+# When these wallets buy, the bot can:
+# 1. Skip the token entirely (if skip_tracked_wallets = true)
+# 2. Sell immediately if holding (if auto_sell_on_tracked_wallet = true)
+# 3. Front-run their dumps with Jito bundles
+tracked_wallets = [
+    # Add your tracked wallet addresses here
+    # "DuveWallet111111111111111111111111111111111",
+    # "DuveWallet222222222222222222222222222222222",
+]
+
+# ============================================================================
+# API KEYS
+# ============================================================================
+# Use environment variables for security!
+[api_keys]
+# Helius API key (for RPC and enhanced APIs)
+# Get one at: https://helius.dev
+# helius = ""
+
+# Birdeye API key (for token data)
+# Get one at: https://birdeye.so
+# birdeye = ""
+
+# PumpPortal API key (for Pump.fun trading)
+# Get one at: https://pumpportal.fun
+# 0.5% fee per trade
+# pumpportal = ""
+
+# Jito API key (for bundle submission)
+# jito = ""

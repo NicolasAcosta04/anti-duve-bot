@@ -1,0 +1,78 @@
+[package]
+name = "anti-duve-bot"
+version = "0.1.0"
+edition = "2021"
+authors = ["Nick"]
+description = "Solana memecoin trading bot with wallet tracking and automated trading strategies"
+license = "MIT"
+
+[dependencies]
+# Core Solana Libraries
+solana-sdk = "2.0"
+solana-client = "2.0"
+solana-transaction-status = "2.0"
+solana-account-decoder = "2.0"
+spl-token = "6"
+spl-associated-token-account = "4"
+
+# Async Runtime
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+
+# gRPC for real-time streaming
+tonic = { version = "0.12", features = ["tls", "tls-roots"] }
+prost = "0.13"
+
+# HTTP Client - use rustls instead of native-tls to avoid OpenSSL
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+borsh = "1"
+bincode = "1"
+
+# Encoding
+base64 = "0.22"
+bs58 = "0.5"
+
+# Error Handling
+thiserror = "1"
+anyhow = "1"
+
+# Logging & Tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# CLI
+clap = { version = "4", features = ["derive", "env"] }
+
+# Configuration
+dotenvy = "0.15"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Async utilities
+tokio-stream = "0.1"
+async-trait = "0.1"
+
+# Retry logic
+backoff = { version = "0.4", features = ["tokio"] }
+
+# Use vendored OpenSSL for solana dependencies
+openssl = { version = "0.10", features = ["vendored"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true

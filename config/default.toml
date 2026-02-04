@@ -1,0 +1,78 @@
+# Anti-Duve Bot Configuration
+# Copy this file to config/local.toml and customize for your setup
+
+[rpc]
+# Solana RPC endpoint (use Helius or other premium RPC for reliability)
+# Can be overridden with SOLANA_RPC_ENDPOINT env var
+endpoint = "https://api.mainnet-beta.solana.com"
+# WebSocket endpoint (optional, derived from endpoint if not set)
+# ws_endpoint = "wss://api.mainnet-beta.solana.com"
+# Request timeout in seconds
+timeout_secs = 30
+# Maximum retries for failed requests
+max_retries = 3
+# Commitment level: processed, confirmed, finalized
+commitment = "confirmed"
+
+[grpc]
+# Yellowstone gRPC endpoint (QuickNode, Triton, etc.)
+# Can be overridden with GRPC_ENDPOINT env var
+endpoint = "https://your-grpc-endpoint.com"
+# Authentication token (use GRPC_TOKEN env var for security)
+# token = ""
+# Enable TLS
+tls = true
+# Reconnect delay in seconds
+reconnect_delay_secs = 5
+
+[wallet]
+# Wallet configuration - use environment variables for security!
+# Private key as base58 string (use WALLET_PRIVATE_KEY env var)
+# private_key = ""
+# OR path to keypair JSON file (use WALLET_KEYPAIR_PATH env var)
+# keypair_path = "~/.config/solana/id.json"
+
+[trading]
+# Maximum SOL to spend per buy
+max_buy_sol = 0.1
+# Slippage tolerance in basis points (500 = 5%)
+slippage_bps = 500
+# Priority fee in lamports
+priority_fee_lamports = 100000
+# Use Jito bundles for transactions (recommended)
+use_jito = true
+# Jito tip in lamports (minimum 1000)
+jito_tip_lamports = 10000
+# Maximum number of open positions
+max_positions = 5
+# Auto-sell when a tracked wallet is detected
+auto_sell_on_tracked_wallet = true
+
+[strategy]
+# Minimum token score to consider buying (0-100)
+min_score = 60
+# Maximum bundled percentage to allow (tokens with higher bundled % are skipped)
+max_bundled_pct = 25.0
+# Maximum single holder percentage to allow
+max_top_holder_pct = 20.0
+# Take profit percentage (100 = 2x)
+take_profit_pct = 100.0
+# Stop loss percentage (50 = -50%)
+stop_loss_pct = 50.0
+# Maximum hold time in seconds (0 = no limit)
+max_hold_time_secs = 0
+# Skip tokens that have any tracked wallets
+skip_tracked_wallets = true
+
+# Tracked wallets (duve wallets to monitor and avoid/front-run)
+# Add wallet addresses of known bundlers/dumpers
+tracked_wallets = [
+    # Example: "WalletAddress1111111111111111111111111111111"
+]
+
+[api_keys]
+# API keys for external services (use environment variables for security!)
+# helius = ""      # Use HELIUS_API_KEY env var
+# birdeye = ""     # Use BIRDEYE_API_KEY env var
+# pumpportal = ""  # Use PUMPPORTAL_API_KEY env var
+# jito = ""        # Use JITO_API_KEY env var
